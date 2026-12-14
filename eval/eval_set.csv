@@ -1,0 +1,13 @@
+id,text,expected_category,guests,daypart,is_weekend,type,notes
+t01,"завтрак на одного",breakfast_solo,1,breakfast,0,normal,solo morning
+t02,"обед на двоих",lunch_pair,2,lunch,0,normal,pair lunch
+t03,"ужин на 4 человека в пятницу",dinner_group,4,dinner,1,normal,weekend group
+t04,"поздний вечер один",late_solo,1,late,0,edge,late night
+t05,"завтрак на двоих в выходной",breakfast_pair,2,breakfast,1,normal,weekend breakfast
+t06,"обед на одного",lunch_solo,1,lunch,0,normal,solo lunch
+t07,"ужин на двоих",dinner_pair,2,dinner,0,normal,pair dinner
+t08,"компания 6 человек вечером",dinner_group,6,dinner,1,edge,large group
+t09,"   ",error,0,,0,invalid,empty
+t10,"что-нибудь лёгкое утром",breakfast_solo,1,breakfast,0,edge,vague
+t11,"десерт вечером на двоих",dessert_focus,2,dinner,0,edge,specific request
+t12,"напиток и закуска на компанию",sharing,3,lunch,1,normal,sharing focus

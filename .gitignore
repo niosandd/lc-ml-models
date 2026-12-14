@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+mlruns/
+artifacts/*.joblib
+artifacts/*.json
+artifacts/*.csv
+.env
+*.log
+.idea/
+.vscode/

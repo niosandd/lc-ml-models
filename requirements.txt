@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+scikit-learn
+pandas
+joblib
+numpy
+mlflow
+apache-airflow
+pytest
+httpx
+python-dotenv
