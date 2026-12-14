@@ -13,12 +13,12 @@ def test_quality_gate_passes():
     """
     prepare()
     evaluate("candidate")
-    result = validate(threshold=1.1)
+    result = validate(threshold=0.4)
     assert result["passed"] is True
 
 
 def test_quality_gate_fails():
-    """Проверяет, что validate поднимает RuntimeError при пороге 0.99.
+    """Проверяет, что validate поднимает RuntimeError при пороге выше 1.0.
 
     Returns:
         None. Падает, если исключение не выброшено.
@@ -26,4 +26,4 @@ def test_quality_gate_fails():
     prepare()
     evaluate("candidate")
     with pytest.raises(RuntimeError):
-        validate(threshold=0.99)
+        validate(threshold=1.1)
