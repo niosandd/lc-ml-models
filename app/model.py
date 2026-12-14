@@ -23,7 +23,6 @@ MENU = [
 
 class BaselineRecommender:
     """Baseline: правила по daypart и количеству гостей.
-
     Attributes:
         version: строковый идентификатор версии правил.
     """
@@ -33,10 +32,8 @@ class BaselineRecommender:
 
     def recommend(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Возвращает рекомендации по жёстким правилам.
-
         Args:
             context: словарь с ключами daypart и guests.
-
         Returns:
             dict: recommended_ids, score, reason, version.
         """
@@ -63,7 +60,6 @@ class BaselineRecommender:
 
 class MLRecommender:
     """Кандидат: RandomForest на признаках контекста.
-
     Attributes:
         version: идентификатор версии модели.
         model: обученный RandomForestRegressor или загруженный из файла.
@@ -71,7 +67,6 @@ class MLRecommender:
 
     def __init__(self, model_path: str = None):
         """Инициализирует модель.
-
         Args:
             model_path: путь к сохранённой модели. Если None — создаёт новую.
         """
@@ -84,10 +79,8 @@ class MLRecommender:
 
     def _featurize(self, context: Dict[str, Any]) -> np.ndarray:
         """Превращает контекст в вектор признаков.
-
         Args:
             context: словарь с guests, daypart, is_weekend.
-
         Returns:
             np.ndarray формы (1, 5).
         """
@@ -105,7 +98,6 @@ class MLRecommender:
 
     def fit(self, contexts: List[Dict], targets: List[float]):
         """Обучает модель на списке контекстов и целевых score.
-
         Args:
             contexts: список словарей контекста.
             targets: список float — целевые значения score.
@@ -115,10 +107,8 @@ class MLRecommender:
 
     def recommend(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Считает рекомендацию по обученной модели.
-
         Args:
             context: словарь с guests, daypart, is_weekend.
-
         Returns:
             dict: recommended_ids, score, reason, version.
         """
@@ -137,7 +127,6 @@ class MLRecommender:
 
     def save(self, path: str):
         """Сохраняет модель в файл.
-
         Args:
             path: путь для joblib.dump.
         """
@@ -146,10 +135,8 @@ class MLRecommender:
 
 def generate_synthetic_train(n: int = 200) -> pd.DataFrame:
     """Генерирует синтетический обучающий набор.
-
     Args:
         n: количество наблюдений.
-
     Returns:
         DataFrame с колонками guests, daypart, is_weekend, target_score.
     """

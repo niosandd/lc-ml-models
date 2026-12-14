@@ -1,14 +1,11 @@
 """Airflow DAG для dish recommendation pipeline.
-
 Запускает последовательные шаги: prepare → evaluate (baseline и candidate) → validate → publish.
 Расписание ручное (schedule_interval=None).
 """
 
 from datetime import datetime
-
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-
 from pipeline.steps import prepare, evaluate, validate, publish
 
 
@@ -22,7 +19,6 @@ with DAG(
     tags=["ml", "recsys", "lifecycle"],
 ) as dag:
     """DAG жизненного цикла модели рекомендаций.
-
     Attributes:
         dag_id: идентификатор DAG.
         default_args: базовые параметры задач (owner, retries).

@@ -33,11 +33,22 @@ Baseline и кандидат сравниваются на одном и том 
 
 ## MLflow, pipeline, Airflow
 
-Experiment можно залогировать отдельным скриптом.  
-Шаги: prepare (синтетика + fit) → evaluate baseline/candidate → validate → publish.  
-DAG: `dish_recsys_pipeline`.  
-Успешный запуск пишет `artifacts/validation.json` с passed=true.  
-Повторный запуск не портит старые артефакты, поскольку создаёт новые файлы.
+Experiment: `dish_recsys`.
+
+- Baseline run ID: `7df6a745a5234b3da9fd4c207c50c0f8`
+- Candidate run ID: `1deedaab3abc43e78b95e80097e13d8e` (выбранный выпуск)
+- Параметры кандидата: type=random_forest, n_estimators=30
+- Метрики: hit_rate (см. artifacts/metrics_*.json)
+- Артефакт модели: artifacts/model.joblib, связан с candidate run
+
+Шаги pipeline: prepare → evaluate (baseline + candidate) → validate → publish.  
+DAG: `dish_recsys_pipeline`.
+
+Успешный запуск: quality gate проходит при пороге 0.5, создаётся artifacts/validation.json с passed=true.  
+Заблокированный запуск: при пороге 1.1 validate поднимает RuntimeError, publish не выполняется.  
+Повторный запуск создаёт новые файлы, старые артефакты не портит.
+
+Скриншоты run’ов: artifacts/mlflow_baseline_overview.png, artifacts/mlflow_candidate_overview.png, artifacts/mlflow_baseline_metrics.png, artifacts/mlflow_candidate_metrics.png
 
 ## API, Docker, тесты, CI
 

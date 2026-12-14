@@ -1,5 +1,4 @@
 """Шаги pipeline для рекомендательной системы блюд.
-
 Последовательность: prepare → evaluate → validate → publish.
 Все артефакты пишутся в каталог artifacts/.
 """
@@ -21,7 +20,6 @@ os.makedirs(ARTIFACTS, exist_ok=True)
 
 def prepare():
     """Генерирует синтетику, обучает кандидата и сохраняет модель.
-
     Returns:
         dict: train_size — количество наблюдений в обучающем наборе.
     """
@@ -39,10 +37,8 @@ def prepare():
 
 def evaluate(model_type: str = "candidate"):
     """Считает метрики на eval-наборе и сохраняет их в JSON.
-
     Args:
         model_type: "baseline" или "candidate".
-
     Returns:
         dict: hit_rate, n, avg_score.
     """
@@ -60,13 +56,10 @@ def evaluate(model_type: str = "candidate"):
 
 def validate(threshold: float = 0.6):
     """Quality gate: проверяет hit_rate кандидата против порога.
-
     Args:
         threshold: минимально допустимый hit_rate.
-
     Returns:
         dict: hit_rate, threshold, passed.
-
     Raises:
         RuntimeError: если hit_rate ниже порога.
     """
@@ -86,7 +79,6 @@ def validate(threshold: float = 0.6):
 
 def publish():
     """Копирует модель в release_model.joblib.
-
     Returns:
         dict: published=True.
     """

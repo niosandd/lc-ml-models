@@ -10,7 +10,6 @@ client = TestClient(app)
 
 def test_health():
     """Проверяет, что /health отвечает 200 и содержит status=ok.
-
     Returns:
         None. Падает, если статус не 200 или status != "ok".
     """
@@ -21,7 +20,6 @@ def test_health():
 
 def test_version():
     """Проверяет, что /version возвращает model_version.
-
     Returns:
         None. Падает, если статус не 200 или нет ключа model_version.
     """
@@ -32,7 +30,6 @@ def test_version():
 
 def test_recommend_success():
     """Проверяет успешный запрос /recommend с валидным контекстом.
-
     Returns:
         None. Падает, если статус не 200 или нет recommended_ids / request_id / version.
     """
@@ -49,7 +46,6 @@ def test_recommend_success():
 
 def test_recommend_invalid_guests():
     """Проверяет отказ на guests=0 (вне диапазона 1–12).
-
     Returns:
         None. Ожидает 422.
     """
@@ -59,7 +55,6 @@ def test_recommend_invalid_guests():
 
 def test_recommend_invalid_daypart():
     """Проверяет отказ на неизвестный daypart.
-
     Returns:
         None. Ожидает 422.
     """

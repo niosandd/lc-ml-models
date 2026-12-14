@@ -1,19 +1,16 @@
-"""Сервис рекомендаций блюд по контексту гостя."""
-
+"""Сервис рекомендаций блюд по контексту гостя"""
 import os
 import uuid
 import time
 import logging
-from typing import Optional
 
+from typing import Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, validator
-
 from app.model import BaselineRecommender, MLRecommender
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-
 app = FastAPI(title="Dish Recommendation MVP", version="1.0.0")
 
 MODEL_TYPE = os.getenv("MODEL_TYPE", "candidate")
@@ -31,7 +28,6 @@ else:
 
 class RecRequest(BaseModel):
     """Входной запрос на рекомендацию.
-
     Attributes:
         guests: количество гостей, от 1 до 12.
         daypart: время суток — breakfast, lunch, dinner или late.
@@ -47,13 +43,10 @@ class RecRequest(BaseModel):
     @validator("guests")
     def guests_ok(cls, v):
         """Проверяет, что гостей от 1 до 12.
-
         Args:
             v: значение guests.
-
         Returns:
             v, если проходит проверку.
-
         Raises:
             ValueError: если значение вне диапазона.
         """
@@ -64,13 +57,10 @@ class RecRequest(BaseModel):
     @validator("daypart")
     def daypart_ok(cls, v):
         """Проверяет допустимое значение daypart.
-
         Args:
             v: строка daypart.
-
         Returns:
             v, если значение из списка.
-
         Raises:
             ValueError: если daypart неизвестен.
         """
@@ -81,7 +71,6 @@ class RecRequest(BaseModel):
 
 class RecResponse(BaseModel):
     """Ответ с рекомендациями.
-
     Attributes:
         recommended_ids: список id блюд.
         score: оценка релевантности (float).
@@ -102,7 +91,6 @@ class RecResponse(BaseModel):
 @app.get("/health")
 def health():
     """Проверка живости сервиса.
-
     Returns:
         dict: status и текущая версия модели.
     """
@@ -112,7 +100,6 @@ def health():
 @app.get("/version")
 def version():
     """Версии сервиса и загруженной модели.
-
     Returns:
         dict: service, model_version и model_type.
     """
@@ -126,13 +113,10 @@ def version():
 @app.post("/recommend", response_model=RecResponse)
 def recommend(req: RecRequest):
     """Считает рекомендацию по контексту.
-
     Args:
         req: объект RecRequest с guests, daypart и is_weekend.
-
     Returns:
         RecResponse: recommended_ids, score, reason, version, request_id, processing_ms.
-
     Raises:
         HTTPException: 500 при внутренней ошибке модели.
     """
