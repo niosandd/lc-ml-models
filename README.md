@@ -1,5 +1,4 @@
-# Первое Впечатление
-Контекстная рекомендация блюд для первичного посещения заведения.
+# Контекстная рекомендация блюд для первичного посещения заведения.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![License](https://img.shields.io/badge/License-Educational-green)
