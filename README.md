@@ -1,34 +1,26 @@
-# Рекомендация блюд
+# Первое Впечатление
+Контекстная рекомендация блюд для первичного посещения заведения.
 
-Учебный проект под жизненный цикл модели. Главной задачей является рекомендация блюд новому гостю без истории заказов.
-
-## Что где лежит
-
-- `app/model.py` - оба рекомендателя и генерация синтетики
-- `app/main.py` - FastAPI (`/recommend`, `/health`, `/version`)
-- `pipeline/steps.py` - prepare → evaluate → validate → publish
-- `dags/dish_recsys_dag.py` - Airflow DAG
-- `eval/eval_set.csv` - 12 проверочных случаев
-- MLflow, Docker, GitHub Actions
-
-## Что нужно
-
-Python 3.10+. GPU не требуется.
-
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![License](https://img.shields.io/badge/License-Educational-green)
+![Status](https://img.shields.io/badge/Status-Ready-brightgreen)
 ## Установка
-
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate       
 pip install -r requirements.txt
 ```
-
-## Команды
-
-### Полный цикл
+## Полный цикл pipeline
 
 ```bash
-python -c "from pipeline.steps import prepare, evaluate, validate, publish; prepare(); evaluate('baseline'); evaluate('candidate'); validate(0.5); publish()"
+python -c "
+from pipeline.steps import prepare, evaluate, validate, publish
+prepare()
+evaluate('baseline')
+evaluate('candidate')
+validate(0.5)
+publish()
+"
 ```
 
 ### Сервис
@@ -46,7 +38,7 @@ docker build -t dish-recsys:v1 .
 docker run -p 8000:8000 dish-recsys:v1
 ```
 
-### Тесты
+## Тесты
 
 ```bash
 pytest tests/ -q
@@ -62,10 +54,14 @@ curl -X POST http://localhost:8000/recommend \
 
 ## Откат
 
-Переключи `MODEL_TYPE=baseline` или возьми `artifacts/release_model.joblib`.
+```bash
+# Переключение на baseline
+export MODEL_TYPE=baseline
+uvicorn app.main:app --reload
 
-## Ограничения
+# Или использование предыдущего релиза
+cp artifacts/release_model.joblib artifacts/model.joblib
+```
 
-Масштаб учебный, поскольку маленькое меню, синтетические данные, метрика hit_rate. Для ВКР в последствии можно будет нарастить до SHAP и NDCG.
 
-## С дополнительной информацией можно ознакомиться в project_passport.md
+Подробности — в [project_passport.md](project_passport.md).
