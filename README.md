@@ -64,4 +64,4 @@ cp artifacts/release_model.joblib artifacts/model.joblib
 ```
 
 
-Подробности — в [project_passport.md](project_passport.md).
+Подробности в [project_passport.md](project_passport.md).
