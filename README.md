@@ -62,6 +62,3 @@ uvicorn app.main:app --reload
 # Или использование предыдущего релиза
 cp artifacts/release_model.joblib artifacts/model.joblib
 ```
-
-
-Подробности в [project_passport.md](project_passport.md).
