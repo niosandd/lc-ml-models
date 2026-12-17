@@ -50,14 +50,3 @@ curl -X POST http://localhost:8000/recommend \
   -H "Content-Type: application/json" \
   -d '{"guests": 2, "daypart": "dinner", "is_weekend": 1}'
 ```
-
-## Откат
-
-```bash
-# Переключение на baseline
-export MODEL_TYPE=baseline
-uvicorn app.main:app --reload
-
-# Или использование предыдущего релиза
-cp artifacts/release_model.joblib artifacts/model.joblib
-```
